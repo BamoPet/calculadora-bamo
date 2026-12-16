@@ -214,7 +214,7 @@ function syncNights(){if(!S.nTouched&&S.start&&S.end){S.nStart=S.start;S.nEnd=dn
 function saveLead(c){
  const u=new URLSearchParams(location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(u.get(k))utm[k]=u.get(k)});
  const key=JSON.stringify([S.name.trim(),phoneDigits(S.phone),S.pets,S.visits,S.night,S.start,S.end,S.nStart,S.nEnd,S.notes,c.total]);
- const lead={id:S.lead&&S.lead.key===key?S.lead.id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),key,criadoEm:new Date().toISOString(),nome:S.name.trim(),whatsapp:phoneDigits(S.phone),pets:S.pets,visitasPorDia:S.visits,pernoite:S.night,periodo:[S.start,S.end],noites:S.night?[S.nStart,S.nEnd]:null,necessidades:S.notes,orcamento:{total:c.total,vSub:c.vSub,nSub:c.nSub,vDisc:c.vDisc,nDisc:c.nDisc,vFest:c.vF,nFest:c.nF},marketing:S.mkt,cienciaPrivacidade:S.privacyAck,avisoPrivacidade:CFG.PRIVACY_VERSION,utm,origem:document.referrer||'direto',status:'Novo',simulado:!CFG.ENDPOINT};
+ const lead={id:S.lead&&S.lead.key===key?S.lead.id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),key,criadoEm:new Date().toISOString(),nome:S.name.trim(),whatsapp:phoneDigits(S.phone),pets:S.pets,visitasPorDia:S.visits,pernoite:S.night,periodo:[S.start,S.end],noites:S.night?[S.nStart,S.nEnd]:null,necessidades:S.notes,orcamento:{total:c.total,vSub:c.vSub,nSub:c.nSub,vDisc:c.vDisc,nDisc:c.nDisc,vFest:c.vF,nFest:c.nF},marketing:S.mkt,cienciaPrivacidade:S.privacyAck,avisoPrivacidade:CFG.PRIVACY_VERSION,utm,origem:utm.utm_source||'direto',status:'Novo',simulado:!CFG.ENDPOINT};
  S.lead=lead;return lead;
 }
 function waMsg(){
